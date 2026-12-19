@@ -1,0 +1,4 @@
+seed = 42
+cpus = 2
+holdout = 0.2
+models = ["RF", "XT", "GBM", "CAT", "XGB"]

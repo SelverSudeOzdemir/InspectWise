@@ -1,0 +1,15 @@
+autogluon.tabular[lightgbm,catboost,xgboost]
+opencv-python-headless
+Pillow
+scikit-image
+scikit-learn
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+fastapi
+uvicorn
+python-multipart
+httpx
+pytest

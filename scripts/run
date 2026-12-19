@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+export PYTHONPATH=. OMP_NUM_THREADS=2 LOKY_MAX_CPU_COUNT=2 OPENBLAS_NUM_THREADS=2 MPLCONFIGDIR=$PWD/.cache/matplotlib
+exec .venv/bin/python "$@"
