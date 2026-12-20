@@ -4,6 +4,16 @@
 
 Küçük JPEG önizlemesi yüzey ayrıntısını kaybettiğinde hangi örneklerin daha yüksek kalitede yeniden gönderilmeye değer olduğunu araştırıyoruz. FastAPI ve React uygulaması, CPU üzerinde AutoGluon Tabular ile eğitilen üç sınıflandırıcıyı kullanır.
 
+## Gerçek görüntü analizi
+
+[V2 uygulamasında](http://127.0.0.1:5182/v2) **Gerçek görüntü analizi** ekranından 1–20 JPEG veya PNG yükleyin. Yerel CPU önce bütün düşük kalite görüntüleri sınıflandırır. Ortak bütçeden pay alan görüntüler yeniden incelenir. Aynı dosyalarla politika karşılaştırması yapabilir ve demo JSON dosyasını indirebilirsiniz.
+
+[![Sentetik yüzeyde gerçek Kolektor tahmini ve üç JPEG önizlemesi](docs/assets/ui/live-qualities.png)](docs/assets/ui/live-monitor.png)
+
+Chrome çekiminde sentetik yüzey için model orta kaliteyi seçti. Yüksek kalite yalnız önizleme olarak gösteriliyor. [NEU karar monitöründe](docs/assets/ui/live-monitor.png) aynı sentetik yüzeyin iki kopyası kullanıldı. Bu örnekler akademik ölçümlere dahil edilmedi. NEU'da kusursuz sınıfı yoktur.
+
+[İki dakikalık demo](docs/live_inference/demo_guide.md) · [Mimari](docs/live_inference/architecture.md) · [API](docs/live_inference/api.md) · [Doğrulama](docs/live_inference/verification.md) · [Sınırlar](docs/live_inference/limitations.md)
+
 ## V2 çalışma alanı
 
 [![KolektorSDD2 sonuçları, %20 ek bütçe](docs/assets/ui/overview.png)](docs/v2/final_results.md)

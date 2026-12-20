@@ -4,6 +4,16 @@
 
 InspectWise studies how to spend a shared transmission budget when a small preview may hide useful surface detail. A CPU-based AutoGluon Tabular classifier examines each quality level. The controller can keep the low-quality decision or request another full image. The web application runs locally with FastAPI and React.
 
+## Live Inference Lab
+
+Open **Gerçek görüntü analizi** in [V2](http://127.0.0.1:5182/v2) and upload 1–20 JPEG or PNG files. Local CPU predictors classify all low-quality previews, then run additional inference only for the levels selected under the shared budget. Compare policies independently and download a demo JSON report.
+
+[![Real Kolektor inference on a synthetic surface with three JPEG previews](docs/assets/ui/live-qualities.png)](docs/assets/ui/live-monitor.png)
+
+The Chrome capture shows a synthetic surface. The model selected medium quality and the high-quality preview received no prediction in that run. The [NEU decision monitor](docs/assets/ui/live-monitor.png) uses two copies of the synthetic input. These examples are excluded from academic results. NEU has no defect-free class.
+
+[Two-minute demo](docs/live_inference/demo_guide.md) · [Architecture](docs/live_inference/architecture.md) · [API](docs/live_inference/api.md) · [Verification](docs/live_inference/verification.md) · [Limitations](docs/live_inference/limitations.md)
+
 ## V2 workspace
 
 [![KolektorSDD2 results at a 20% extra budget](docs/assets/ui/overview.png)](docs/v2/final_results.md)

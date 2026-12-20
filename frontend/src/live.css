@@ -1,0 +1,102 @@
+.v2 .live:fullscreen {
+  overflow: auto;
+  background: #eff4f7;
+  padding: 24px;
+}
+.live .drop {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 32px 12px;
+  text-align: center;
+  border: 2px dashed #60a79f;
+  border-radius: 16px;
+  background: linear-gradient(140deg, #fff, #dcf4ee);
+  margin: 15px 0;
+}
+.live .drop strong {
+  font-size: 22px;
+}
+.v2 .live .overviewgrid button {
+  background: white;
+  color: #27435b;
+  text-align: left;
+  padding: 16px;
+  border: 2px solid #d4e1e8;
+  white-space: normal;
+}
+.live .overviewgrid strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.v2 .live button[aria-pressed="true"] {
+  border-color: #00786b;
+  background: #e2f5ee;
+  color: #005c51;
+}
+.live .queue {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 7px;
+  max-height: 190px;
+  overflow: auto;
+  margin: 10px 0;
+}
+.live .queue > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: white;
+  border-radius: 10px;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+.live .queue img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  background: #162d42;
+}
+.live .queue small {
+  display: block;
+}
+.live .queue button {
+  margin-left: auto;
+}
+.v2 .live .check {
+  display: flex;
+  align-items: center;
+}
+.live input[type="checkbox"] {
+  width: 18px;
+  accent-color: #00786b;
+}
+.live .between {
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.live .why {
+  margin-bottom: 12px;
+}
+.live .lab article {
+  padding: 13px;
+}
+.live .lab .photo {
+  height: 250px;
+}
+.v2 .live .liveReport fieldset label {
+  max-width: 100%;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+.liveReport {
+  border-top: 2px solid #c4d9dc;
+  padding-top: 18px;
+}
+.liveReport .tiles strong {
+  font-size: 20px;
+}
+.live .probs > div {
+  font-size: 12px;
+}

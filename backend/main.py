@@ -221,3 +221,6 @@ def upload(
 
 from backend.research import router as research_router
 app.include_router(research_router)
+
+from backend.live import router as live_router
+app.include_router(live_router)

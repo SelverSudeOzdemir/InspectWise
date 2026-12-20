@@ -70,7 +70,9 @@ def preview(buf):
     return "data:image/jpeg;base64," + base64.b64encode(buf).decode()
 
 
-def infer(ds, method, budget, speed, images, ids, lab=False, compare=False):
+def infer(
+    ds, method, budget, speed, images, ids, lab=False, compare=False, *, live=False
+):
     if (
         method not in ["V2"] + controls + learned
         or budget not in config["budgets"]
@@ -82,7 +84,7 @@ def infer(ds, method, budget, speed, images, ids, lab=False, compare=False):
         models, (gain, T, threshold) = bundle(ds)
     except Exception as exc:
         raise HTTPException(503, "V2 ağırlıkları yüklenemedi.") from exc
-    d = manifest(ds)
+    d = None if live else manifest(ds)
     chosen = choice(ds)["method"] if method == "V2" else method
     levels = [[codec(a, k, ds) for a in images] for k in "LMH"]
     costs = np.array([[len(z[1]) for z in level] for level in levels]).T
@@ -91,12 +93,20 @@ def infer(ds, method, budget, speed, images, ids, lab=False, compare=False):
     p = np.zeros((n, 3, 6 if ds == "neu" else 2))
     pred = np.full((n, 3), -1)
 
+    predictor_ms = [0.0] * 3
+
     def stage(j, ix, targets):
         if not len(ix):
             return []
         x = np.array([vector(levels[j][i][0]) for i in ix])
         model, num = models[j]
-        p[ix, j] = transform(model.predict_proba(frame(x, num)).values, T[j])
+        matrix = frame(x, num)
+        if live:
+            called = clock()
+        raw = model.predict_proba(matrix).values
+        if live:
+            predictor_ms[j] += 1000 * (clock() - called)
+        p[ix, j] = transform(raw, T[j])
         pred[ix, j] = decide(p[ix, j], threshold[j])
         return [predict(gain, inputs(p[ix, j], x, costs[ix], j, k)) for k in targets]
 
@@ -146,7 +156,7 @@ def infer(ds, method, budget, speed, images, ids, lab=False, compare=False):
                     model=models[j][0].model_best,
                     size=f"{a.shape[1]}×{a.shape[0]}",
                     bytes=int(costs[i, j]),
-                    img=preview(b) if pred[i, j] >= 0 else None,
+                    img=preview(b) if live or pred[i, j] >= 0 else None,
                     p=p[i, j].tolist() if pred[i, j] >= 0 else None,
                     entropy=float(entropy(p[i : i + 1, j])[0]),
                     pred=int(pred[i, j]),
@@ -175,6 +185,19 @@ def infer(ds, method, budget, speed, images, ids, lab=False, compare=False):
                 v1bytes=old[i]["sent"] if old else None,
             )
         )
+        if live:
+            rows[-1].update(
+                predictor_ms=predictor_ms,
+                fix_prob=[float(s["fix"][i]) for s in scores],
+                regression=[float(s["reg"][i]) for s in scores],
+            )
+            for j, q in enumerate(quality):
+                q.update(
+                    temperature=float(T[j]),
+                    threshold=float(threshold[j]) if ds == "ks" else None,
+                )
+                if pred[i, j] < 0:
+                    q.update(pred=None, entropy=None)
     return rows
 
 

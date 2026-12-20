@@ -27,6 +27,7 @@ import {
 } from "./Evidence";
 import { Line, Photo, Difference, Probabilities } from "./Line";
 import "./research.css";
+import { Live } from "./Live";
 
 const tabs = [
   "Genel bakış",
@@ -36,6 +37,7 @@ const tabs = [
   "AutoML laboratuvarı",
   "Akademik bulgular",
   "Karar yöntemi",
+  "Gerçek görüntü analizi",
 ];
 function Lab({ r, labels }: { r: Event; labels: string[] }) {
   return (
@@ -269,7 +271,7 @@ export function Research() {
               className={tab === i ? "active" : ""}
               onClick={() => go(i)}
             >
-              <b aria-hidden>{["▦", "▷", "▧", "⇄", "◇", "▤", "ⓘ"][i]}</b>
+              <b aria-hidden>{["▦", "▷", "▧", "⇄", "◇", "▤", "ⓘ", "⊕"][i]}</b>
               {s}
             </button>
           ))}
@@ -279,22 +281,27 @@ export function Research() {
       <main>
         <header>
           <h2>{tabs[tab]}</h2>
-          <button
-            disabled={busy}
-            className="light"
-            title="Veri kümesini değiştir"
-            onClick={() => {
-              reset();
-              S(undefined);
-              M("V2");
-              D(ds === "ks" ? "neu" : "ks");
-            }}
-          >
-            {ds === "ks" ? "KolektorSDD2 · kusur tespiti" : "NEU · altı kusur"}{" "}
-            ⇄
-          </button>
+          {tab !== 7 && (
+            <button
+              disabled={busy}
+              className="light"
+              title="Veri kümesini değiştir"
+              onClick={() => {
+                reset();
+                S(undefined);
+                M("V2");
+                D(ds === "ks" ? "neu" : "ks");
+              }}
+            >
+              {ds === "ks"
+                ? "KolektorSDD2 · kusur tespiti"
+                : "NEU · altı kusur"}{" "}
+              ⇄
+            </button>
+          )}
         </header>
-        {error ? (
+        {tab === 7 && <Live />}
+        {tab === 7 ? null : error ? (
           <div role="alert">
             {error}{" "}
             {!data && (
