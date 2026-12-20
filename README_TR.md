@@ -4,6 +4,18 @@
 
 Küçük JPEG önizlemesi yüzey ayrıntısını kaybettiğinde hangi örneklerin daha yüksek kalitede yeniden gönderilmeye değer olduğunu araştırıyoruz. FastAPI ve React uygulaması, CPU üzerinde AutoGluon Tabular ile eğitilen üç sınıflandırıcıyı kullanır.
 
+## V2 çalışma alanı
+
+[![KolektorSDD2 sonuçları, %20 ek bütçe](docs/assets/ui/overview.png)](docs/v2/final_results.md)
+
+| [Üretim hattı simülasyonu](docs/v2/demo_guide.md) | [AutoML model seçimi](docs/v2/installation.md) |
+|---|---|
+| ![Ürün gelmeden önce hat](docs/assets/ui/line.png) | ![Kayıtlı doğrulama sonuçları](docs/assets/ui/automl.png) |
+
+Chrome görüntülerinde hat boş, grafikler ve model kayıtları gerçek deneylerden alınmıştır. **20’li demo** geliştirme örneklerini yerel olarak oynatır. Ağ süresi simülasyondur.
+
+## Karar mimarisi
+
 ![Karar akışı](docs/v2/architecture.png)
 
 ## Bilimsel soru ve yöntem

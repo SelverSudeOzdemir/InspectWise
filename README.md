@@ -4,6 +4,18 @@
 
 InspectWise studies how to spend a shared transmission budget when a small preview may hide useful surface detail. A CPU-based AutoGluon Tabular classifier examines each quality level. The controller can keep the low-quality decision or request another full image. The web application runs locally with FastAPI and React.
 
+## V2 workspace
+
+[![KolektorSDD2 results at a 20% extra budget](docs/assets/ui/overview.png)](docs/v2/final_results.md)
+
+| [Inspection line simulation](docs/v2/demo_guide.md) | [AutoML selection](docs/v2/installation.md) |
+|---|---|
+| ![Line before playback](docs/assets/ui/line.png) | ![Recorded validation results](docs/assets/ui/automl.png) |
+
+These Chrome screenshots show the idle line and recorded experimental results. **20’li demo** replays decisions on local development images with simulated network time.
+
+## Decision architecture
+
 ![V1 and V2 decisions](docs/v2/architecture.png)
 
 ## What the experiments found
