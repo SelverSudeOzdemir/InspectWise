@@ -1,0 +1,7 @@
+# V2-04/05 · Görüntü temsili
+
+42, yalnız eğitim. [Pilot](pilot.csv) sabit 100 Extra Trees ve ilk 5'li grup katı. NEU L/96Q40/M/H/PNG dengeli doğrulukları %97,69 / 98,61 / 99,07 / 100 / 100. KSDD2 %80,54 / 80,71 / 79,24 / 75,00 / 77,94. L'nin maliyet avantajı nedeniyle 64 Q30 korundu. 128 Q60, daha yüksek kalite seçeneğinin gerçekten faydalı olup olmadığını sınar. Q90 orijinal boyutta ortak H referansıdır. Büyük görüntüler zorla kare yapılmaz. Gri işleme renk ipuçlarını kaybeder. H ve P özellikleri için 110'luk taban blok büyük karelerde 120×320'ye küçültülür. Bazı betimleyiciler sabit 64×64 veya 64×128 ızgarada çalışır.
+
+Her iç eğitimde 80 Extra Trees ile artan önekler sınandı. 110 temel (çok ölçekli uniform LBP, seçili Haralick/GLCM, Gabor, gradyan, gri istatistikler), 156 (+3 yerel pencere, dört şerit), 202 (+yönlü fark büyüklüğü, Haar, DCT, FFT), 526 (+blok HOG). OpenCV HOG sınıfı kurulu sürümde bulunmadığı için skimage kullanıldı. Tam Completed LBP uygulanmadı. Önekler tek tek değişkenlerin nedensel etkisini ayırmaz. 526 hiçbir nihai modelde seçilmedi.
+
+KSDD2 testinde L/M/H/PNG gri ortalamaları 710/4479/37458/90811 B. Kaynak dosyası ortalama 255430 B. H sınıflandırıcısı JPEG90 ile eğitildi. PNG ve kaynağın çözümlenmiş gri pikselleri aynı olduğundan model ve olasılıkları ortak, baytları farklıdır. Ayrı optimize bir PNG modeli yok. [Zamanlama](ks_times.csv). Alt profil 96 Q40 hem kaliteyi hem çözünürlüğü değiştirir.

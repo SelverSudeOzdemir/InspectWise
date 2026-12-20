@@ -1,0 +1,13 @@
+{
+ "primary":"KSDD2 balanced accuracy V2 minus best development uncertainty at 20 percent",
+ "alpha":0.05,"minimum_practical_pp":1,"target_balanced_accuracy":0.90,
+ "seed":42,"order_seeds":[17,73],"batch":20,"bootstrap":10000,
+ "budgets":[0,5,10,20,30,40,50,75,100],
+ "Mbps":[0.5,1,5,10,20],
+ "extra_reference":"sum H JPEG90 in batch, floor to bytes",
+ "metadata_bytes":8,
+ "classifier":"AutoGluon log loss, binary threshold by calibration balanced accuracy",
+ "feature_selection":"training group holdout balanced accuracy with fixed ET",
+ "selection":"development mean balanced accuracy over 5/10/20/30/40%, then macro F1 then lower bytes; NEU uses accuracy",
+ "secondary":"NEU exploratory only. Other budgets descriptive. Reject only if primary paired batch bootstrap lower bound positive and paired permutation p<0.05."
+}

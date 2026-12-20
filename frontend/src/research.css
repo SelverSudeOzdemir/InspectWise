@@ -1,0 +1,71 @@
+.v2 .back,
+.v2link {
+  display: block;
+  margin: 10px 12px;
+  color: #71e9c8;
+  text-decoration: none;
+  padding: 9px 12px;
+  border: 1px solid #ffffff38;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.v2 .bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #536d81;
+  font-size: 14px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.v2 .dist {
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+}
+.dist span:nth-child(1) {
+  background: #86b9cd;
+}
+.dist span:nth-child(2) {
+  background: #39e4bb;
+}
+.dist span:nth-child(3) {
+  background: #ffc35d;
+}
+.v2 .levels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.v2 .levels article {
+  overflow-wrap: anywhere;
+}
+.v2 .levels progress {
+  display: block;
+  margin-bottom: 8px;
+}
+.v2 .rail img {
+  object-fit: contain;
+  background: #10283e;
+}
+.v2 .chart {
+  display: block;
+  margin: 16px auto;
+}
+@media (max-width: 1050px) {
+  .v2 .levels {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-height: 780px) {
+  aside nav {
+    margin: 12px 0;
+  }
+  aside nav button {
+    padding: 9px;
+  }
+  aside footer {
+    display: none;
+  }
+}

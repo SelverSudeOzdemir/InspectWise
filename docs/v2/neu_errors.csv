@@ -1,0 +1,11 @@
+method,id,y,pred,action,both,block,first,gain
+V2,48,0,0,2,False,9,4,1
+V2,147,2,2,2,False,12,0,1
+V2,175,3,3,2,False,8,1,1
+V2,194,3,3,2,False,1,1,1
+V2,216,4,4,2,False,1,0,1
+V2,275,5,5,2,False,0,1,1
+V2,289,5,1,2,False,16,5,-1
+V2,290,5,5,2,False,1,1,1
+V2,309,1,1,2,False,13,3,1
+V2,320,2,2,1,False,3,0,1

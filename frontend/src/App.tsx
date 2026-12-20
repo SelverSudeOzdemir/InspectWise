@@ -367,6 +367,9 @@ export function App() {
             </button>
           ))}
         </nav>
+        <a className="v2link" href="/v2">
+          V2 araştırma alanı →
+        </a>
         <footer>
           NEU-DET · M2 CPU
           <br />

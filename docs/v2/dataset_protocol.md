@@ -1,0 +1,3 @@
+# V2-03 · Bölmeler
+
+scripts/run v2/data.py. Resmî ZIP SHA256 edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8. İlk deneme numarasız 10301 (copy) maskesini ararken durdu. Görüntü ve maske baytları orijinal ile eşit. Sadece sayısal isimler kullanıldı. Arşivdeki serileştirilmiş Python dosyaları çalıştırılmadı. Maske yalnız etiket sağlar. 3335 farklı gri piksel özeti. Resmî test 894 negatif, 110 pozitif. Eğitim havuzu 1459/172 eğitim, 313/37 kalibrasyon ve 313/37 yönteme ayrıldı. Tohum 42. Ön doğrulamada test yalnız şekil, hash ve etiket sayımı için okundu. NEU manifest 42 aynen korunuyor. Benzer fakat aynı olmayan KSDD2 parçalarının lot kimliği bilinmiyor.

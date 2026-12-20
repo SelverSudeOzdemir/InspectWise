@@ -218,3 +218,6 @@ def upload(
         ) from exc
     with mutex:
         return inspect([a], [None], method, budget, profile, speed, True)[0]
+
+from backend.research import router as research_router
+app.include_router(research_router)

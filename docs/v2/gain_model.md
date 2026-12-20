@@ -1,0 +1,7 @@
+# V2-06 · Seyrek olaylar
+
+42. Kat dışı L→M, L→H, M→H doğruluk farkları tek bir eğitimde birleştirildi. Her görevde aynı kimlik her kalite için aynı dış kattadır. 1080 ve 1631 orijinal eğitim örneğinin üçer geçişi bağımsız görüntü sayılmaz. Girdiler mevcut kalite olasılıkları, normalize entropi, marj, tahmin, mevcut dokunun alt kümesi, geçiş ve iki erişilebilir dosya uzunluğunun logaritması. Gelecek piksel ve tahmin yok.
+
+AutoGluon görüntü modellerinin üzerinde 100 ağaç ve yaprak başına en az 5 örnekle Extra Trees tek regresyon, üç sınıf, dengeli üç sınıf ve iki ikili olay modeli eğitildi. Ayrıca en çok 40000 çift denemesinden yüksek kazançlı olanı öne alan standartlaştırılmış farklar ve C=0,05 lojistik kayıp kullanıldı. Sıralama skoru kazanım olasılığı olarak yorumlanmaz. Kazanım katmanındaki aday seçimi kodlanmış doğrulama aramasıdır. Bu modeller AutoGluon leaderboard'u değildir.
+
+KSDD2 LM hedeflerinde 46 düzeltme ve 83 bozma. Geliştirmede 10 düzeltme ve 8 bozma. Çift model net skor AP 0,687, tek düzeltme AP 0,663, bozma AP 0,432, regresyon AP 0,796. İlk %20'de net skor düzeltme precision 0,143 ve recall 1. AP, olay olmayan satırlarda boş. [KSDD2](ks_ranking.csv), [NEU](neu_ranking.csv). OOF ve dev ortalama maksimum güven KSDD2 L için 0,958 / 0,965, M için 0,948 / 0,965. Son sınıflandırıcı ve OOF eğitim büyüklüğü farkı önemlidir. Sıcaklık ve karar eşikleri yalnız kalibrasyon bölümünde öğrenilir. Tek kalibrasyon parametreleri katlara da uygulanır.

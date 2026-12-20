@@ -1,0 +1,5 @@
+# V2-11 · Bileşenler
+
+%20, 42, KSDD2 dengeli doğruluğu. [Matris](ks_metrics.csv). Tam %83,55. M kapalı %81,91; maliyet sıralaması kapalı %82,13; üç sınıflı model %83,10; ek risk cezası %82,93; sıralı %50 rezerv %82,19. Nihai politika zaten greedy olduğundan noOptimize değişmez. Risk, sıralama kaybı, hibrit belirsizlik veya rezerv içermeyen seçilmiş yöntemde bunları kaldırmak ayrı bir kanıt sağlamaz. Alternatif model satırları her zaman tek değişkenli ablation değildir. noCostOrder gerçek kısıtı ve meta girdilerdeki boyutları tutar. M kaldırma farkı +1,64 puan, Holm p=0,178. Bileşenler için doğrulanmış ayrı üstünlük yok.
+
+Kalibrasyon ve eşik birlikte devre dışı bırakıldığında accuracy %95,32'ye yükselirken dengeli doğruluk %79,83'e iner. RF ikamesi %85,29 dengeli doğruluk verdi. NEU RF %98,89, V2 %98,33. AutoML'nin mutlak üstünlüğü doğrulanmadı. KSDD2 testindeki rank, multiEntropy/B ve mediumOnly %86,48'e ulaştı, hepsi bu noktada tüm örnekleri M'ye yönlendirdi. Doğrudan M aynı skoru daha az baytla sağlar. Bunlar yeni seçim gerekçesi yapılmadı.
